@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التحويلات">
+<title>الانسحاب والانعكاس والدوران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a classroom lesson shown to girls on an iPad
+   IDEA a sheet of squared graph paper from a math notebook
+   PICTURE the coordinate plane with the shape sliding, folding or turning
+   COLOUR white paper, ink, blue original, green image, pink guides as in the book
+   TYPE Tajawal 800 display + Tajawal text
+   LAYOUT laptop: plane right, controls and table left; phone: title, tabs, plane, controls, table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--ink:light-dark(#14181f,#eef2f6);--mut:light-dark(#4d5866,#a9b4c2);--grid:light-dark(#d9e6f2,#223142);--axis:light-dark(#3a4656,#8796a8);--blue:light-dark(#1f6fd1,#5aa2ff);--green:light-dark(#2f8a1f,#7fd36a);--pink:light-dark(#d4537e,#f28ab0);--panel:light-dark(#f2f7fc,#18222d);--edge:light-dark(#cfdcea,#2a3a4c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.tabs{display:flex;gap:0;border:1.5px solid var(--edge);border-radius:12px;overflow:hidden;margin-bottom:18px;max-width:560px}
+.tabs button{flex:1;border:0;border-radius:0;font-size:20px;font-weight:800;min-height:52px}
+.tabs button+button{border-right:1.5px solid var(--edge)}
+.wrap{display:grid;gap:22px}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.fig{position:relative;aspect-ratio:1/1;width:100%;max-height:78svh;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Tajawal,sans-serif}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:16px}
+.lbl{font-weight:500;margin:0 0 8px;font-size:16px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;font-weight:500;font-size:18px;min-height:48px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.play{background:var(--green);border-color:var(--green);color:#fff;flex:1;font-size:20px}
+.step{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.step b{min-width:4.2em;font-weight:500;color:var(--mut)}
+.step button{width:52px;padding:0;font-size:24px}
+.step span{font-weight:800;font-size:19px;min-width:6.5em;text-align:center;white-space:nowrap}
+.rule{font-size:clamp(20px,3vw,26px);font-weight:800;margin:4px 0 2px}
+.hint{color:var(--mut);font-size:16px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th{font-weight:500;color:var(--mut);font-size:15px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--edge)}
+td{padding:8px;border-bottom:1px solid var(--edge);white-space:nowrap}
+td.o{color:var(--blue);font-weight:500}
+td.i{color:var(--green);font-weight:800}
+.hide td.i span{visibility:hidden}
+.steps{margin:14px 0 0;padding-right:20px;font-size:16px}
+.steps li{margin-bottom:4px}
+.foot{color:var(--mut);font-size:14px;margin-top:14px}
+@media(max-width:600px){table{font-size:17px}td,th{padding:6px 4px}.tabs button{font-size:18px}}
+</style>
+</head>
+<body>
+
+<main class="band" dir="rtl">
+  <h1>الانسحاب والانعكاس والدوران</h1>
+  <div class="tabs" id="tabs">
+    <button data-m="move">الانسحاب</button>
+    <button data-m="flip">الانعكاس</button>
+    <button data-m="turn">الدوران</button>
+  </div>
+  <div class="wrap">
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="المستوى الإحداثي والشكل وصورته"></svg></div>
+    <div>
+      <div class="panel">
+        <p class="lbl">الشكل</p>
+        <div class="row" id="shapes"></div>
+        <div id="opt"></div>
+        <div class="row" style="margin-bottom:0">
+          <button class="play" id="play">حرّكي الشكل</button>
+          <button id="reset">إعادة</button>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <p class="lbl">القاعدة</p>
+        <p class="rule" id="rule"></p>
+        <p class="hint" id="hint"></p>
+        <div style="overflow-x:auto"><table id="tbl"></table></div>
+        <ol class="steps" id="steps"></ol>
+        <p class="foot">الأشكال من أمثلة درس الدوران في الكتاب (المثلث مثال ٤، شبه المنحرف مثال ٢، المستطيل مثال ٣).</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const SH={
+  tri:{name:'المثلث أ ب جـ',p:[['أ',1,2],['ب',3,3],['جـ',4,1]]},
+  trap:{name:'شبه المنحرف أ ب ف ل',p:[['أ',2,2],['ب',1,1],['ف',5,1],['ل',4,2]]},
+  rect:{name:'المستطيل أ ب جـ د',p:[['أ',4,4],['ب',4,1],['جـ',2,1],['د',2,4]]}
+};
+const N=6;
+const ar=n=>(n<0?'−':'')+String(Math.abs(Math.round(n))).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const units=n=>n==1?'وحدة واحدة':n==2?'وحدتين':ar(n)+' وحدات';
+const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+const st={m:'turn',s:'tri',a:90,ax:'x',v:[-5,-4],t:1,anim:null};
+const svg=document.getElementById('svg'),fig=document.getElementById('fig');
+
+function pos(x,y,t){
+  if(st.m=='move')return[x+st.v[0]*t,y+st.v[1]*t];
+  if(st.m=='flip')return st.ax=='x'?[x,y*(1-2*t)]:[x*(1-2*t),y];
+  const r=st.a*t*Math.PI/180;return[x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)];
+}
+function fin(x,y){
+  if(st.m=='turn')return st.a==90?[-y,x]:st.a==180?[-x,-y]:[y,-x];
+  return pos(x,y,1).map(Math.round);
+}
+function lim(){
+  const P=SH[st.s].p,xs=P.map(p=>p[1]),ys=P.map(p=>p[2]);
+  return[[Math.max(-N,-N-Math.min(...xs)),Math.min(N,N-Math.max(...xs))],[Math.max(-N,-N-Math.min(...ys)),Math.min(N,N-Math.max(...ys))]];
+}
+function clampV(){const L=lim();st.v=st.v.map((v,i)=>Math.max(L[i][0],Math.min(L[i][1],v)));}
+
+function ruleText(){
+  if(st.m=='turn')return{90:'(س، ص) ← (−ص، س)',180:'(س، ص) ← (−س، −ص)',270:'(س، ص) ← (ص، −س)'}[st.a];
+  if(st.m=='flip')return st.ax=='x'?'(س، ص) ← (س، −ص)':'(س، ص) ← (−س، ص)';
+  const f=(l,v)=>v==0?l:l+(v>0?' + ':' − ')+ar(Math.abs(v));
+  return '(س، ص) ← ('+f('س',st.v[0])+'، '+f('ص',st.v[1])+')';
+}
+function hintText(){
+  if(st.m=='turn')return{90:'نبدّل الإحداثيين ونعكس إشارة الأول.',180:'نعكس إشارة الإحداثيين معاً.',270:'نبدّل الإحداثيين ونعكس إشارة الثاني.'}[st.a];
+  if(st.m=='flip')return st.ax=='x'?'الإحداثي السيني يبقى كما هو، ونعكس إشارة الإحداثي الصادي.':'الإحداثي الصادي يبقى كما هو، ونعكس إشارة الإحداثي السيني.';
+  return 'نضيف مقدار الانسحاب الأفقي إلى س، والرأسي إلى ص.';
+}
+const STEPS={
+  move:['نعدّ الوحدات أفقياً: اليمين موجب واليسار سالب.','نعدّ الوحدات رأسياً: الأعلى موجب والأسفل سالب.','نحرّك كل رأس بالمقدار نفسه.','نصل الرؤوس الجديدة، فيكون للصورة نفس شكل الأصل ونفس اتجاهه.'],
+  flip:['نحدد محور الانعكاس.','نعدّ بُعد كل رأس عن المحور.','نأخذ البُعد نفسه في الجهة الأخرى من المحور.','نصل الرؤوس الجديدة، فتكون الصورة مقلوبة مثل المرآة.'],
+  turn:['نصل الرأس بنقطة الأصل بخط متقطع.','نكوّن الزاوية المطلوبة عكس عقارب الساعة.','نحافظ على المسافة نفسها من نقطة الأصل.','نكرر مع بقية الرؤوس ثم نصل بينها.']
+};
+
+function hdir(a){return a==0?'':units(Math.abs(a))+(a<0?' يساراً':' يميناً');}
+function vdir(b){return b==0?'':units(Math.abs(b))+(b<0?' أسفل':' أعلى');}
+
+function controls(){
+  const o=document.getElementById('opt');
+  if(st.m=='turn')o.innerHTML='<p class="lbl">زاوية الدوران حول نقطة الأصل</p><div class="row">'+[90,180,270].map(a=>`<button data-a="${a}" aria-pressed="${a==st.a}">${ar(a)}°</button>`).join('')+'</div>';
+  else if(st.m=='flip')o.innerHTML='<p class="lbl">محور الانعكاس</p><div class="row">'+[['x','محور السينات'],['y','محور الصادات']].map(a=>`<button data-x="${a[0]}" aria-pressed="${a[0]==st.ax}">${a[1]}</button>`).join('')+'</div>';
+  else o.innerHTML=`<p class="lbl">مقدار الانسحاب</p>
+  <div class="step"><b>أفقياً</b><button data-d="1,0" aria-label="يمين">→</button><span>${hdir(st.v[0])||'لا شيء'}</span><button data-d="-1,0" aria-label="يسار">←</button></div>
+  <div class="step" style="margin-bottom:16px"><b>رأسياً</b><button data-d="0,1" aria-label="أعلى">↑</button><span>${vdir(st.v[1])||'لا شيء'}</span><button data-d="0,-1" aria-label="أسفل">↓</button></div>`;
+}
+
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,m=Math.max(18,W*0.05);
+  const u=(Math.min(W,H)-2*m)/(2*N),cx=W/2,cy=H/2,X=x=>cx+u*x,Y=y=>cy-u*y;
+  const fs=Math.max(14,Math.min(20,u*0.42));
+  let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--pink)"/></marker></defs>`;
+  for(let i=-N;i<=N;i++){
+    h+=`<line x1="${X(i)}" y1="${Y(-N)}" x2="${X(i)}" y2="${Y(N)}" stroke="var(--grid)"/><line x1="${X(-N)}" y1="${Y(i)}" x2="${X(N)}" y2="${Y(i)}" stroke="var(--grid)"/>`;
+  }
+  const fx=st.m=='flip'&&st.t>0;
+  h+=`<line x1="${X(-N)}" y1="${Y(0)}" x2="${X(N)}" y2="${Y(0)}" stroke="${fx&&st.ax=='x'?'var(--pink)':'var(--axis)'}" stroke-width="${fx&&st.ax=='x'?5:2}"/>`;
+  h+=`<line x1="${X(0)}" y1="${Y(-N)}" x2="${X(0)}" y2="${Y(N)}" stroke="${fx&&st.ax=='y'?'var(--pink)':'var(--axis)'}" stroke-width="${fx&&st.ax=='y'?5:2}"/>`;
+  for(let i=-N+1;i<N;i++){ if(i==0||i%2) continue;
+    h+=`<text x="${X(i)}" y="${Y(0)+fs+2}" font-size="${fs*0.8}" fill="var(--mut)" text-anchor="middle">${ar(i)}</text><text x="${X(0)-6}" y="${Y(i)+fs*0.3}" font-size="${fs*0.8}" fill="var(--mut)" text-anchor="end">${ar(i)}</text>`;
+  }
+  h+=`<text x="${X(0)-8}" y="${Y(0)+fs+2}" font-size="${fs}" font-weight="800" fill="var(--ink)" text-anchor="end">م</text>`;
+  const P=SH[st.s].p,cur=P.map(p=>pos(p[1],p[2],st.t)),poly=q=>q.map(v=>X(v[0])+','+Y(v[1])).join(' ');
+  if(st.t>0){
+    if(st.m=='turn'){
+      P.forEach((p,i)=>{h+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(p[1])}" y2="${Y(p[2])}" stroke="var(--pink)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(cur[i][0])}" y2="${Y(cur[i][1])}" stroke="var(--pink)" stroke-width="1.6" stroke-dasharray="6 5"/>`;});
+      const ang=st.a*st.t,a0=Math.atan2(P[0][2],P[0][1]),a1=a0+ang*Math.PI/180,r=u*1.1;
+      h+=`<path d="M${cx+r*Math.cos(a0)} ${cy-r*Math.sin(a0)} A${r} ${r} 0 ${ang>180?1:0} 0 ${cx+r*Math.cos(a1)} ${cy-r*Math.sin(a1)}" fill="none" stroke="var(--pink)" stroke-width="3"/>`;
+      const am=(a0+a1)/2,rl=r+u*0.9;
+      h+=`<text x="${cx+rl*Math.cos(am)}" y="${cy-rl*Math.sin(am)+fs*0.35}" font-size="${fs}" font-weight="800" fill="var(--pink)" text-anchor="middle">${ar(ang)}°</text>`;
+    } else {
+      P.forEach((p,i)=>{const d=Math.hypot(cur[i][0]-p[1],cur[i][1]-p[2]);if(d>0.15)h+=`<line x1="${X(p[1])}" y1="${Y(p[2])}" x2="${X(cur[i][0])}" y2="${Y(cur[i][1])}" stroke="var(--pink)" stroke-width="2" stroke-dasharray="6 5" ${st.m=='move'?'marker-end="url(#ah)"':''}/>`;});
+    }
+  }
+  h+=`<polygon points="${poly(P.map(p=>[p[1],p[2]]))}" fill="color-mix(in srgb,var(--blue) 14%,transparent)" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  P.forEach(p=>{h+=`<circle cx="${X(p[1])}" cy="${Y(p[2])}" r="5" fill="var(--blue)"/><text x="${X(p[1])+8}" y="${Y(p[2])-8}" font-size="${fs}" font-weight="800" fill="var(--blue)">${p[0]}</text>`;});
+  if(st.t>0){
+    h+=`<polygon points="${poly(cur)}" fill="color-mix(in srgb,var(--green) 16%,transparent)" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>`;
+    P.forEach((p,i)=>{h+=`<circle cx="${X(cur[i][0])}" cy="${Y(cur[i][1])}" r="5" fill="var(--green)"/><text x="${X(cur[i][0])+8}" y="${Y(cur[i][1])-8}" font-size="${fs}" font-weight="800" fill="var(--green)">${p[0]}َ</text>`;});
+  }
+  svg.innerHTML=h;
+}
+
+function table(){
+  const P=SH[st.s].p;
+  document.getElementById('rule').textContent=ruleText();
+  document.getElementById('hint').textContent=hintText();
+  document.getElementById('steps').innerHTML=STEPS[st.m].map(s=>'<li>'+s+'</li>').join('');
+  const tb=document.getElementById('tbl');
+  tb.className=st.t<1?'hide':'';
+  tb.innerHTML='<tr><th>الرأس</th><th>صورته</th></tr>'+P.map(p=>{const f=fin(p[1],p[2]);return `<tr><td class="o">${p[0]} (${ar(p[1])}، ${ar(p[2])})</td><td class="i"><span>${p[0]}َ (${ar(f[0])}، ${ar(f[1])})</span></td></tr>`;}).join('');
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.s));
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
+}
+
+function stop(){if(st.anim){cancelAnimationFrame(st.anim);st.anim=null;}}
+function reset(){stop();st.t=0;controls();draw();table();}
+function play(){
+  stop();st.t=0;table();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur=reduce?1:(st.m=='turn'?1200+st.a*8:1600),t0=performance.now();
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/dur);
+    st.t=ease(k);draw();
+    if(k<1)st.anim=requestAnimationFrame(step);else{st.t=1;st.anim=null;draw();table();}
+  };
+  st.anim=requestAnimationFrame(step);
+}
+
+document.getElementById('shapes').innerHTML=Object.keys(SH).map(k=>`<button data-s="${k}">${SH[k].name}</button>`).join('');
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){st.m=b.dataset.m;reset();}});
+document.getElementById('shapes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){st.s=b.dataset.s;clampV();reset();}});
+document.getElementById('opt').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)st.a=+b.dataset.a;
+  if(b.dataset.x)st.ax=b.dataset.x;
+  if(b.dataset.d){const d=b.dataset.d.split(',').map(Number);st.v=[st.v[0]+d[0],st.v[1]+d[1]];clampV();}
+  reset();
+});
+document.getElementById('play').onclick=play;
+document.getElementById('reset').onclick=reset;
+const ro=new ResizeObserver(draw);ro.observe(fig);
+st.m='move';controls();st.t=1;draw();table();
+}
+</script>
+</body>
+</html>
